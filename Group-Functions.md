@@ -120,15 +120,12 @@ Alias of `changeRank(group, target, -1)`.
 ***
 
 ### exile
-##### group, target[, deleteAllPosts, senderRolesetId, jar]
-Exiles user with userId `target` from `group` and using option `deleteAllPosts`. The `senderRolesetId` is retrieved automatically if it is not provided.
+##### group, target[jar]
+Exiles user with userId `target` from `group`.
 
 **Arguments**
 - group (number)
 - target (number)
-- _optional_ deleteAllPosts
-  - _default_ false
-- _optional_ senderRolesetId
 - _optional_ jar (CookieJar)
 
 **Returns**
@@ -229,8 +226,8 @@ Leaves the group with id `group`. Unless `useCache` is enabled the function will
 ***
 
 ### post
-##### group, message[, verify, jar]
-Posts message `message` on the group wall with groupId `group` and return the wall post id `id`. Because ROBLOX often does not provide error messages after failure a manual check has to be made to make sure the post was successful. Since this requires an extra step and also skips the cache it is disabled by default, only turn it on by enabling `verify` if you absolutely have to make sure the post was successful. If you are using `id` for anything this is recommended because otherwise you will get the id of the wrong post.
+##### group, message[, jar]
+Posts message `message` on the group wall with groupId `group`.
 
 **Arguments**
 - group (number)
@@ -240,7 +237,6 @@ Posts message `message` on the group wall with groupId `group` and return the wa
 **Returns**
 
 (Promise)
-- id (number)
 
 [Back to Top](#top)
 ***
@@ -295,18 +291,24 @@ Promotes player with userId `target` in group with groupId `group` to rank `rank
 ***
 
 ### shout
-##### group[, message, jar]
-Shouts message `message` in the group with groupId `group`. Leaving `message` empty will clear the shout.
+##### group, message[,jar]
+Shouts message `message` in the group with groupId `group`. Setting `message` to "" will clear the shout.
 
 **Arguments**
 - group (number)
-- _optional_ message (string)
-  - _default_ ""
+- message (string)
 - _optional_ jar (CookieJar)
 
 **Returns**
 
-(Promise)
+- shout (Object)
+  - body (string)
+  - poster (Object)
+    - userId (number)
+    - username (string)
+    - buildersClubMembershipType (string)
+  - created (string)
+  - updated (string)
 
 [Back to Top](#top)
 ***
@@ -383,46 +385,30 @@ Gets the first page of join requests from `group`.
 ***
 
 ### getPlayers
-##### group[, rank/roleset/name, page, stream]
-Gets all players in `group` with `rank`, `roleset`, or `name`, which can be a single value or an array of values. If `rank` is not specified all players from all ranks of `group` are retrieved. If `page` (which can be a number or Array) is specified a specific page of that ranks players will be retrieved. Players are returned in the order they appear in the rank list, with higher ranks at the end. The field `rankIndex` specified the index of the rank the player is in on the list of ranks while `index` and `page` represents where the player is located in the list of players.
-
-If a set of ranks was not specified and all players were retrieved, players will be returned in the order they appear on the site (same order in a rank) as well as the same order of ranks. In this case the owner of the group would always be the final player in the array. If a set of ranks is specified they are still kept in the same order per rank but the rank indexes and therefore the different groups of ranks will be parallel to the array.
-
-The `stream` argument can be a writable stream in order to handle players without taking up a ton of RAM. Each player is individually written to the stream. The `group` object will still be fulfilled with the promise at the end but the `players` array will be empty.
-
-The `getStatus` function is returned as a property of the promise and returns the percent completion.
+##### group, roleset[, jar]
+Gets all players in `group` with the **array** `roleset`
 
 **Arguments**
 - group (number)
-- _either_ rank (number/Array)
-- _or_ roleset (number/Array)
-- _or_ name (string/Array)
-- _optional_ page (number/Array)
+- roleset (Array)
 
 **Returns**
 
 (Promise)
-- group (Object)
-  - players (Array)
-    - player (Object)
-      - id (number)
-      - name (number)
-      - online (boolean)
-      - parent (Object)
-        - role (Object)
-          - Rank (number)
-          - ID (number)
-          - Name (string)
-        - page (number)
-        - rankIndex (number)
-      - index (number)
-  - totalPages (Array)
-    _Contains the total number of pages for each individual role._
-    - role (Object)
-      - Rank (number)
-      - ID (number)
-      - Name (string)
-    - total (number)
+- players (Array)
+  - (Object)
+    - userId (number)
+    - username (string)
+    - buildersClubMembershipType (string)
+
+(Example return):
+
+`
+{ userId: USERID,
+  username: 'USERNAME',
+  buildersClubMembershipType: 'TYPE'
+}
+`
 
 [Back to Top](#top)
 ***
@@ -526,11 +512,13 @@ Gets the current shout in `group`. If there is no shout the promise is fulfilled
 
 (Promise)
 - shout (Object)
-  - message (string)
-  - author (Object)
-    - name (string)
-    - id (number)
-  - date (Date)
+  - body (string)
+  - poster (Object)
+    - userId (number)
+    - username (string)
+    - buildersClubMembershipType (string)
+  - created (string)
+  - updated (string)
 
 [Back to Top](#top)
 ***
@@ -655,10 +643,11 @@ evt.on('data', function (request) {
 
 ### onShout
 ##### group[, jar]
-Fires when there is a shout in the group with groupId `group`. If the shout was cleared a shout with a blank message and the current date will be fired.
+Fires when there is a shout in the group with groupId `group`. If the shout was cleared the shout body will be blank.
 
 **Arguments**
 - group (number)
+- message (string)
 - _optional_ jar (CookieJar)
 
 **Returns**
@@ -666,11 +655,13 @@ Fires when there is a shout in the group with groupId `group`. If the shout was 
 (EventEmitter)
 - data
   - shout (Object)
-    - message (string)
-    - author (Object)
-      - name (string)
+    - body (string)
+    - poster (Object)
       - userId (number)
-    - date (Date)
+      - username (string)
+      - buildersClubMembershipType (string)
+    - created (string)
+    - updated (string)
 
 **Example**
 
@@ -679,12 +670,12 @@ To get a shout update on a group and log it to console:
 ```javascript
 let GroupID = 123456;
 
-rbx.login({username: "USERNAME", password: "PASSWORD"}).then((success) => { // Required if the group's shout is private
+rbx.cookieLogin(cookie).then((success) => { // Required if the group's shout is private
 
     let onShout = rbx.onShout(GroupID);
     
     onShout.on('data', function(post) {
-        console.log(post.author.username + " shouted: " + post.message);
+        console.log(`${post.poster.username} shouted: ${post.body}`);
     });
     
     onShout.on('error', function (err) {
