@@ -1,9 +1,9 @@
 <div align="center">
-  <h2 align="right">roblox-js Wiki</h2>
+  <h2 align="right">noblox.js Wiki</h2>
 </div>
 
-Welcome to the roblox-js Wiki, it's recommended you get started by understanding how the module functions which is covered on the [usage](https://github.com/sentanos/roblox-js/wiki/Usage) page. From there you can look at the API for the module's [main](https://github.com/sentanos/roblox-js/wiki/Main-Functions) functions,  [utility](https://github.com/sentanos/roblox-js/wiki/Utility-Functions) functions, and
-[event](https://github.com/sentanos/roblox-js/wiki/Event-Functions) functions.
+Welcome to the noblox.js Wiki, it's recommended you get started by understanding how the module functions which is covered on the [usage](https://github.com/sentanos/noblox.js/wiki/Usage) page. From there you can look at the API for the module's [main](https://github.com/sentanos/noblox.js/wiki/Main-Functions) functions,  [utility](https://github.com/sentanos/noblox.js/wiki/Utility-Functions) functions, and
+[event](https://github.com/sentanos/noblox.js/wiki/Event-Functions) functions.
 
 Here is the format for the API:
 ### example function: name
