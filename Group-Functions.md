@@ -58,12 +58,12 @@ Moves the user with userId `target` up or down the list of ranks in `group` by `
 (Promise)
 - roles (Object)
   - newRole (Object)
-    - Name (string)
-    - Rank (number)
+    - name (string)
+    - rank (number)
     - ID (number)
   - oldRole (Object)
-    - Name (string)
-    - Rank (number)
+    - name (string)
+    - rank (number)
     - ID (number)
 
 [Back to Top](#top)
@@ -108,12 +108,12 @@ Alias of `changeRank(group, target, -1)`.
 (Promise)
 - roles (Object)
   - newRole (Object)
-    - Name (string)
-    - Rank (number)
+    - name (string)
+    - rank (number)
     - ID (number)
   - oldRole (Object)
-    - Name (string)
-    - Rank (number)
+    - name (string)
+    - rank (number)
     - ID (number)
 
 [Back to Top](#top)
@@ -255,12 +255,12 @@ Alias of `changeRank(group, target, 1)`.
 (Promise)
 - roles (Object)
   - newRole (Object)
-    - Name (string)
-    - Rank (number)
+    - name (string)
+    - rank (number)
     - ID (number)
   - oldRole (Object)
-    - Name (string)
-    - Rank (number)
+    - name (string)
+    - rank (number)
     - ID (number)
 
 [Back to Top](#top)
@@ -283,7 +283,7 @@ Promotes player with userId `target` in group with groupId `group` to rank `rank
 (Promise)
 - newRole (Object)
   - _NOTE: If the function was called directly with a roleset only `ID` is present_
-  - Name (string)
+  - name (string)
   - Rank (number)
   - ID (number)
 
@@ -468,7 +468,7 @@ Returns role information of rank `rank`, which can be a single rank or an array 
 
 ### getRoles
 ##### group
-Returns role information of a group with groupId `group` in the form `[{"ID":number,"Name":"string","Rank":number},{"ID":number,"Name":"string","Rank":number}]`.
+Returns role information of a group with groupId `group` in the form `[{"ID":number,"name":"string","rank":number},{"ID":number,"name":"string","rank":number}]`.
 
 **Arguments**
 - group (number)
@@ -478,8 +478,8 @@ Returns role information of a group with groupId `group` in the form `[{"ID":num
 (Promise)
 - roles (Object)
   - ID (number)
-  - Name (string)
-  - Rank (number)
+  - name (string)
+  - rank (number)
 
 [Back to Top](#top)
 ***
