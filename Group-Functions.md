@@ -292,7 +292,7 @@ Promotes player with userId `target` in group with groupId `group` to rank `rank
 
 ### shout
 ##### group, message[,jar]
-Shouts message `message` in the group with groupId `group`. Setting `message` to "" will clear the shout.
+Shouts message `message` in the group with groupId `group`. Setting `message` to " " will clear the shout.
 
 **Arguments**
 - group (number)
